@@ -16,16 +16,21 @@ const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
   const [showKeys, setShowKeys] = useState(false);
 
   useEffect(() => {
-    // Load saved keys from localStorage
-    const savedMistralKey = localStorage.getItem('mistral_api_key') || '';
-    const savedWeatherKey = localStorage.getItem('weather_api_key') || '';
+    // Use provided API keys as defaults
+    const defaultMistralKey = 'ZyesPsjW5PjU3hy2TqeMXK0amytKYq38';
+    const defaultWeatherKey = '99946bd9d9955e2348c69e5dd45cee33';
+    
+    // Load saved keys from localStorage or use defaults
+    const savedMistralKey = localStorage.getItem('mistral_api_key') || defaultMistralKey;
+    const savedWeatherKey = localStorage.getItem('weather_api_key') || defaultWeatherKey;
     
     setMistralKey(savedMistralKey);
     setWeatherKey(savedWeatherKey);
     
-    if (savedMistralKey && savedWeatherKey) {
-      onConfigChange({ mistralKey: savedMistralKey, weatherKey: savedWeatherKey });
-    }
+    // Auto-configure with the provided keys
+    localStorage.setItem('mistral_api_key', savedMistralKey);
+    localStorage.setItem('weather_api_key', savedWeatherKey);
+    onConfigChange({ mistralKey: savedMistralKey, weatherKey: savedWeatherKey });
   }, [onConfigChange]);
 
   const handleSave = () => {
@@ -55,7 +60,7 @@ const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
           API Configuration
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Configure your API keys to enable climate predictions and farming advice
+          API keys are pre-configured and ready for climate predictions and farming advice
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -95,7 +100,7 @@ const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
             variant="outline"
             className="border-primary/50"
           >
-            Use Provided Keys
+            Reset to Defaults
           </Button>
           <Button
             onClick={() => setShowKeys(!showKeys)}
@@ -104,6 +109,13 @@ const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
           >
             {showKeys ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </Button>
+        </div>
+
+        <div className="bg-green-500/10 p-3 rounded-lg border border-green-500/20">
+          <p className="text-sm text-green-400 font-medium">✓ API Keys Configured</p>
+          <p className="text-xs text-muted-foreground">
+            Your Mistral AI and OpenWeatherMap API keys are now active and ready for use.
+          </p>
         </div>
       </CardContent>
     </Card>
