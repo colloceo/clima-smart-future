@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,9 +15,9 @@ const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
   const [showKeys, setShowKeys] = useState(false);
 
   useEffect(() => {
-    // Use provided API keys as defaults
-    const defaultMistralKey = 'ZyesPsjW5PjU3hy2TqeMXK0amytKYq38';
-    const defaultWeatherKey = '99946bd9d9955e2348c69e5dd45cee33';
+    // Use updated API keys as defaults
+    const defaultMistralKey = 'F1XSgWGoGHtrHGcrOMnzPiYYq8GiwqnY';
+    const defaultWeatherKey = '43e1f492e74bf5a45a5a5b58a89b1ac0';
     
     // Load saved keys from localStorage or use defaults
     const savedMistralKey = localStorage.getItem('mistral_api_key') || defaultMistralKey;
@@ -27,7 +26,7 @@ const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
     setMistralKey(savedMistralKey);
     setWeatherKey(savedWeatherKey);
     
-    // Auto-configure with the provided keys
+    // Auto-configure with the updated keys
     localStorage.setItem('mistral_api_key', savedMistralKey);
     localStorage.setItem('weather_api_key', savedWeatherKey);
     onConfigChange({ mistralKey: savedMistralKey, weatherKey: savedWeatherKey });
@@ -41,8 +40,8 @@ const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
   };
 
   const handleSetDefaults = () => {
-    const defaultMistralKey = 'ZyesPsjW5PjU3hy2TqeMXK0amytKYq38';
-    const defaultWeatherKey = '99946bd9d9955e2348c69e5dd45cee33';
+    const defaultMistralKey = 'F1XSgWGoGHtrHGcrOMnzPiYYq8GiwqnY';
+    const defaultWeatherKey = '43e1f492e74bf5a45a5a5b58a89b1ac0';
     
     setMistralKey(defaultMistralKey);
     setWeatherKey(defaultWeatherKey);
@@ -112,9 +111,9 @@ const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
         </div>
 
         <div className="bg-green-500/10 p-3 rounded-lg border border-green-500/20">
-          <p className="text-sm text-green-400 font-medium">✓ API Keys Configured</p>
+          <p className="text-sm text-green-400 font-medium">✓ API Keys Updated</p>
           <p className="text-xs text-muted-foreground">
-            Your Mistral AI and OpenWeatherMap API keys are now active and ready for use.
+            Your updated Mistral AI and OpenWeatherMap API keys are now active and ready for use.
           </p>
         </div>
       </CardContent>
