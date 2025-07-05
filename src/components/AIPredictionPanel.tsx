@@ -13,14 +13,14 @@ interface AIPredictionPanelProps {
 }
 
 const AIPredictionPanel: React.FC<AIPredictionPanelProps> = ({ mistralKey, weatherKey }) => {
-  const [selectedHorizon, setSelectedHorizon] = useState('5');
+  const [selectedHorizon, setSelectedHorizon] = useState('1');
   const [isLoading, setIsLoading] = useState(false);
   const [currentWeather, setCurrentWeather] = useState<any>(null);
   const [prediction, setPrediction] = useState<string>('');
 
   const generatePrediction = async () => {
     if (!mistralKey || !weatherKey) {
-      alert('Please configure your API keys first');
+      alert('API keys are not configured properly');
       return;
     }
 
@@ -69,9 +69,11 @@ const AIPredictionPanel: React.FC<AIPredictionPanelProps> = ({ mistralKey, weath
               <SelectValue placeholder="Select prediction horizon" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="5">5 Years Ahead</SelectItem>
+              <SelectItem value="1">1 Year Ahead</SelectItem>
+              <SelectItem value="2">2 Years Ahead</SelectItem>
+              <SelectItem value="3">3 Years Ahead</SelectItem>
+              <SelectItem value="6">6 Years Ahead</SelectItem>
               <SelectItem value="10">10 Years Ahead</SelectItem>
-              <SelectItem value="15">15 Years Ahead</SelectItem>
             </SelectContent>
           </Select>
           
@@ -138,7 +140,7 @@ const AIPredictionPanel: React.FC<AIPredictionPanelProps> = ({ mistralKey, weath
 
         {!mistralKey || !weatherKey ? (
           <div className="text-center py-4 text-muted-foreground">
-            <p className="text-sm">Please configure your API keys above to generate predictions</p>
+            <p className="text-sm">API keys are automatically configured for climate predictions</p>
           </div>
         ) : null}
       </CardContent>

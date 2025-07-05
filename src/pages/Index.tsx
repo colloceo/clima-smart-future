@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import Header from '../components/Header';
 import ClimateCard from '../components/ClimateCard';
@@ -5,16 +6,14 @@ import ClimateChart from '../components/ClimateChart';
 import PredictionPanel from '../components/PredictionPanel';
 import CropRecommendation from '../components/CropRecommendation';
 import SimulationPanel from '../components/SimulationPanel';
-import ApiConfig from '../components/ApiConfig';
 import AIPredictionPanel from '../components/AIPredictionPanel';
 import { Thermometer, CloudRain, Droplets, Wind } from 'lucide-react';
 
 const Index = () => {
-  const [apiConfig, setApiConfig] = useState({ mistralKey: '', weatherKey: '' });
-
-  const handleApiConfigChange = (config: { mistralKey: string; weatherKey: string }) => {
-    setApiConfig(config);
-    console.log('API configuration updated');
+  // Use the updated API keys directly
+  const apiConfig = { 
+    mistralKey: 'F1XSgWGoGHtrHGcrOMnzPiYYq8GiwqnY', 
+    weatherKey: '43e1f492e74bf5a45a5a5b58a89b1ac0' 
   };
 
   // Sample climate data for charts
@@ -47,9 +46,6 @@ const Index = () => {
             AI-powered climate predictions and smart farming recommendations specifically tailored for Narok County's agricultural needs.
           </p>
         </section>
-
-        {/* API Configuration */}
-        <ApiConfig onConfigChange={handleApiConfigChange} />
 
         {/* AI Prediction Panel */}
         <section id="ai-predictions" className="space-y-6">
