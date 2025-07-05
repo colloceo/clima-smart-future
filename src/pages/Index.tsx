@@ -1,14 +1,22 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import Header from '../components/Header';
 import ClimateCard from '../components/ClimateCard';
 import ClimateChart from '../components/ClimateChart';
 import PredictionPanel from '../components/PredictionPanel';
 import CropRecommendation from '../components/CropRecommendation';
 import SimulationPanel from '../components/SimulationPanel';
+import ApiConfig from '../components/ApiConfig';
+import AIPredictionPanel from '../components/AIPredictionPanel';
 import { Thermometer, CloudRain, Droplets, Wind } from 'lucide-react';
 
 const Index = () => {
+  const [apiConfig, setApiConfig] = useState({ mistralKey: '', weatherKey: '' });
+
+  const handleApiConfigChange = (config: { mistralKey: string; weatherKey: string }) => {
+    setApiConfig(config);
+    console.log('API configuration updated');
+  };
+
   // Sample climate data for charts
   const climateData = [
     { month: 'Jan', temperature: 22, rainfall: 45, humidity: 65 },
@@ -33,12 +41,23 @@ const Index = () => {
         {/* Hero Section */}
         <section className="text-center py-12">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-green-400 to-blue-400 bg-clip-text text-transparent">
-            Climate Intelligence for Resilient Agriculture
+            Climate Intelligence for Narok County
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Empowering farmers and agricultural stakeholders with AI-driven climate predictions, 
-            scenario simulations, and smart crop recommendations for a sustainable future.
+            AI-powered climate predictions and smart farming recommendations specifically tailored for Narok County's agricultural needs.
           </p>
+        </section>
+
+        {/* API Configuration */}
+        <ApiConfig onConfigChange={handleApiConfigChange} />
+
+        {/* AI Prediction Panel */}
+        <section id="ai-predictions" className="space-y-6">
+          <h2 className="text-2xl font-bold text-foreground">AI-Powered Climate Intelligence</h2>
+          <AIPredictionPanel 
+            mistralKey={apiConfig.mistralKey} 
+            weatherKey={apiConfig.weatherKey} 
+          />
         </section>
 
         {/* Current Climate Overview */}
@@ -112,9 +131,9 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Predictions and Simulation */}
+        {/* Traditional Predictions and Simulation */}
         <section id="predictions" className="space-y-6">
-          <h2 className="text-2xl font-bold text-foreground">Climate Intelligence</h2>
+          <h2 className="text-2xl font-bold text-foreground">Traditional Climate Models</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <PredictionPanel />
             <SimulationPanel />
@@ -131,12 +150,12 @@ const Index = () => {
         <footer className="py-12 border-t border-border/50 mt-16">
           <div className="text-center space-y-4">
             <p className="text-muted-foreground">
-              ClimaS - Empowering Climate-Smart Agriculture Through AI
+              ClimaS - Empowering Climate-Smart Agriculture Through AI for Narok County
             </p>
             <div className="flex justify-center space-x-6 text-sm text-muted-foreground">
-              <span>Data Sources: OpenWeatherMap, WorldClim, NASA POWER</span>
+              <span>Data Sources: OpenWeatherMap, Mistral AI</span>
               <span>•</span>
-              <span>AI Models: Scikit-learn, Custom Climate Prediction</span>
+              <span>Specialized for Narok County Agriculture</span>
             </div>
           </div>
         </footer>

@@ -1,0 +1,113 @@
+
+import React, { useState, useEffect } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Key, Eye, EyeOff } from 'lucide-react';
+
+interface ApiConfigProps {
+  onConfigChange: (config: { mistralKey: string; weatherKey: string }) => void;
+}
+
+const ApiConfig: React.FC<ApiConfigProps> = ({ onConfigChange }) => {
+  const [mistralKey, setMistralKey] = useState('');
+  const [weatherKey, setWeatherKey] = useState('');
+  const [showKeys, setShowKeys] = useState(false);
+
+  useEffect(() => {
+    // Load saved keys from localStorage
+    const savedMistralKey = localStorage.getItem('mistral_api_key') || '';
+    const savedWeatherKey = localStorage.getItem('weather_api_key') || '';
+    
+    setMistralKey(savedMistralKey);
+    setWeatherKey(savedWeatherKey);
+    
+    if (savedMistralKey && savedWeatherKey) {
+      onConfigChange({ mistralKey: savedMistralKey, weatherKey: savedWeatherKey });
+    }
+  }, [onConfigChange]);
+
+  const handleSave = () => {
+    localStorage.setItem('mistral_api_key', mistralKey);
+    localStorage.setItem('weather_api_key', weatherKey);
+    onConfigChange({ mistralKey, weatherKey });
+    console.log('API keys saved to localStorage');
+  };
+
+  const handleSetDefaults = () => {
+    const defaultMistralKey = 'ZyesPsjW5PjU3hy2TqeMXK0amytKYq38';
+    const defaultWeatherKey = '99946bd9d9955e2348c69e5dd45cee33';
+    
+    setMistralKey(defaultMistralKey);
+    setWeatherKey(defaultWeatherKey);
+    
+    localStorage.setItem('mistral_api_key', defaultMistralKey);
+    localStorage.setItem('weather_api_key', defaultWeatherKey);
+    onConfigChange({ mistralKey: defaultMistralKey, weatherKey: defaultWeatherKey });
+  };
+
+  return (
+    <Card className="bg-card/30 backdrop-blur-sm border-border/50 mb-6">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-foreground">
+          <Key className="h-5 w-5 text-primary" />
+          API Configuration
+        </CardTitle>
+        <p className="text-sm text-muted-foreground">
+          Configure your API keys to enable climate predictions and farming advice
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="mistral-key">Mistral AI API Key</Label>
+          <Input
+            id="mistral-key"
+            type={showKeys ? "text" : "password"}
+            value={mistralKey}
+            onChange={(e) => setMistralKey(e.target.value)}
+            placeholder="Enter your Mistral AI API key"
+            className="font-mono text-sm"
+          />
+        </div>
+        
+        <div className="space-y-2">
+          <Label htmlFor="weather-key">OpenWeatherMap API Key</Label>
+          <Input
+            id="weather-key"
+            type={showKeys ? "text" : "password"}
+            value={weatherKey}
+            onChange={(e) => setWeatherKey(e.target.value)}
+            placeholder="Enter your OpenWeatherMap API key"
+            className="font-mono text-sm"
+          />
+        </div>
+
+        <div className="flex gap-2">
+          <Button
+            onClick={handleSave}
+            className="bg-gradient-to-r from-primary to-green-600 hover:from-primary/90 hover:to-green-600/90"
+          >
+            Save Keys
+          </Button>
+          <Button
+            onClick={handleSetDefaults}
+            variant="outline"
+            className="border-primary/50"
+          >
+            Use Provided Keys
+          </Button>
+          <Button
+            onClick={() => setShowKeys(!showKeys)}
+            variant="outline"
+            size="icon"
+          >
+            {showKeys ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default ApiConfig;
